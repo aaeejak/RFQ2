@@ -51,7 +51,7 @@ function App() {
       </main>
 
       <footer className="app-footer">
-        <p>DigiKey · Mouser · Element14 · Arrow 검색 결과를 새 탭으로 열어줍니다.</p>
+        <p>4Star Electronics · Win-Source · Vyrian 검색 결과를 새 탭으로 열어줍니다.</p>
       </footer>
     </div>
   );

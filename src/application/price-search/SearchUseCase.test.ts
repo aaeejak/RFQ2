@@ -23,7 +23,7 @@ describe('SearchUseCase', () => {
 
     expect(result).toEqual({
       mpn: 'STM32',
-      openedCount: 4,
+      openedCount: 3,
     });
   });
 
@@ -31,7 +31,7 @@ describe('SearchUseCase', () => {
     const mockOpener = createMockOpener();
     const useCase = new SearchUseCase(mockOpener);
     const mpn = 'STM32';
-    const enabled = ['DigiKey', 'Arrow'];
+    const enabled = ['4Star', 'Vyrian'];
 
     const result = useCase.execute(mpn, enabled);
 

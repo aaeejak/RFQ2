@@ -11,11 +11,10 @@ describe('PriceSearchUI', () => {
     expect(screen.getByPlaceholderText(/부품 번호/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /검색/i })).toBeInTheDocument();
 
-    // 4개의 사이트 배지가 표시되어야 함
-    expect(screen.getByText(/DigiKey/)).toBeInTheDocument();
-    expect(screen.getByText(/Mouser/)).toBeInTheDocument();
-    expect(screen.getByText(/Element14/)).toBeInTheDocument();
-    expect(screen.getByText(/Arrow/)).toBeInTheDocument();
+    // 3개의 사이트 배지가 표시되어야 함
+    expect(screen.getByText(/4Star/)).toBeInTheDocument();
+    expect(screen.getByText(/Win-Source/)).toBeInTheDocument();
+    expect(screen.getByText(/Vyrian/)).toBeInTheDocument();
   });
 
   it('all badges are active by default', () => {
@@ -23,23 +22,23 @@ describe('PriceSearchUI', () => {
     render(<PriceSearchUI onSearch={mockOnSearch} />);
 
     const badges = screen.getAllByRole('button', { pressed: true });
-    // 4개 사이트 배지 + 검색 버튼이 아닌 것만
+    // 3개 사이트 배지
     const activeBadges = badges.filter((b) => b.classList.contains('site-badge--active'));
-    expect(activeBadges).toHaveLength(4);
+    expect(activeBadges).toHaveLength(3);
   });
 
   it('toggles badge off and on when clicked', () => {
     const mockOnSearch = vi.fn();
     render(<PriceSearchUI onSearch={mockOnSearch} />);
 
-    const digikeyBadge = screen.getByText(/DigiKey/);
-    expect(digikeyBadge).toHaveClass('site-badge--active');
+    const fourStarBadge = screen.getByText(/4Star/);
+    expect(fourStarBadge).toHaveClass('site-badge--active');
 
-    fireEvent.click(digikeyBadge);
-    expect(digikeyBadge).toHaveClass('site-badge--inactive');
+    fireEvent.click(fourStarBadge);
+    expect(fourStarBadge).toHaveClass('site-badge--inactive');
 
-    fireEvent.click(digikeyBadge);
-    expect(digikeyBadge).toHaveClass('site-badge--active');
+    fireEvent.click(fourStarBadge);
+    expect(fourStarBadge).toHaveClass('site-badge--active');
   });
 
   it('disables the search button when input is empty', () => {
@@ -79,7 +78,7 @@ describe('PriceSearchUI', () => {
 
     expect(mockOnSearch).toHaveBeenCalledWith(
       'STM32',
-      expect.arrayContaining(['DigiKey', 'Mouser', 'Element14', 'Arrow'])
+      expect.arrayContaining(['4Star', 'Win-Source', 'Vyrian'])
     );
   });
 
@@ -87,19 +86,17 @@ describe('PriceSearchUI', () => {
     const mockOnSearch = vi.fn();
     render(<PriceSearchUI onSearch={mockOnSearch} />);
 
-    // Mouser와 Arrow를 끄기
-    fireEvent.click(screen.getByText(/Mouser/));
-    fireEvent.click(screen.getByText(/Arrow/));
+    // Win-Source를 끄기
+    fireEvent.click(screen.getByText(/Win-Source/));
 
     const input = screen.getByPlaceholderText(/부품 번호/i);
     fireEvent.change(input, { target: { value: 'LM358' } });
     fireEvent.click(screen.getByRole('button', { name: /검색/i }));
 
     const calledSites = mockOnSearch.mock.calls[0][1] as string[];
-    expect(calledSites).toContain('DigiKey');
-    expect(calledSites).toContain('Element14');
-    expect(calledSites).not.toContain('Mouser');
-    expect(calledSites).not.toContain('Arrow');
+    expect(calledSites).toContain('4Star');
+    expect(calledSites).toContain('Vyrian');
+    expect(calledSites).not.toContain('Win-Source');
   });
 
   it('does not call onSearch when input is whitespace only', () => {

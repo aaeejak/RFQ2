@@ -15,24 +15,19 @@ const DISTRIBUTORS: ReadonlyArray<{
   buildUrl: (encoded: string) => string;
 }> = [
   {
-    name: 'DigiKey',
-    color: '#cc0000',
-    buildUrl: (q) => `https://www.digikey.kr/ko/products/result?keywords=${q}`,
+    name: '4Star',
+    color: '#1a5276',
+    buildUrl: (q) => `https://www.4starelectronics.com/part_search/search_results.asp?partid=${q}`,
   },
   {
-    name: 'Mouser',
-    color: '#004a93',
-    buildUrl: (q) => `https://www.mouser.kr/c/?q=${q}`,
+    name: 'Win-Source',
+    color: '#e74c3c',
+    buildUrl: (q) => `https://www.win-source.net/search?__RequestVerificationToken=Ythqmfkujf6avSN_qMZxIrdO4mWv96o-lh4Snzh7TsiQEN_vmTb0E2wmBtCvVz_eJKWuaZ0sDUMTJgpdPZrfwGMXEtDXtSn0vUH_ML3KcNs1&q=${q}`,
   },
   {
-    name: 'Element14',
-    color: '#ff6600',
-    buildUrl: (q) => `https://kr.element14.com/search?st=${q}`,
-  },
-  {
-    name: 'Arrow',
-    color: '#f57e20',
-    buildUrl: (q) => `https://www.arrow.com/en/search-result.html?keyword=${q}`,
+    name: 'Vyrian',
+    color: '#27ae60',
+    buildUrl: (q) => `https://www.vyrian.com/s?pn=${q}`,
   },
 ];
 
